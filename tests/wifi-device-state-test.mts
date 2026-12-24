@@ -50,6 +50,7 @@ assert.equal(state.device, null);
 state = reduceDeviceHubState(state, { type: 'hub_closed' });
 assert.deepEqual(state, {
   connection: 'offline',
+  devices: [],
   device: null,
   streaming: false,
 });
@@ -62,8 +63,30 @@ state = reduceDeviceHubState(state, {
 });
 assert.deepEqual(state, {
   connection: 'connected',
+  devices: ['127.0.0.1:50100', '127.0.0.1:50200'],
   device: '127.0.0.1:50100',
   streaming: false,
 });
+state = reduceDeviceHubState(state, {
+  type: 'device_disconnected',
+  device: '127.0.0.1:50100',
+});
+assert.deepEqual(state.devices, ['127.0.0.1:50200']);
+assert.equal(state.device, '127.0.0.1:50200');
+state = reduceDeviceHubState(state, {
+  type: 'stream_started',
+  device: '127.0.0.1:50200',
+});
+assert.equal(state.streaming, true);
+state = reduceDeviceHubState(state, {
+  type: 'device_connected',
+  device: '127.0.0.1:50100',
+});
+state = reduceDeviceHubState(state, {
+  type: 'device_disconnected',
+  device: '127.0.0.1:50100',
+});
+assert.equal(state.streaming, true);
+assert.equal(state.device, '127.0.0.1:50200');
 state = reduceDeviceHubState(state, { type: 'devices_snapshot', devices: [] });
 assert.equal(state.device, null);

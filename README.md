@@ -29,7 +29,7 @@ npm run dev
 
 Open the printed local URL. Start the [ASR service and simulator](https://github.com/aryanraokulkarni03-a11y/edgewake-asr-server#run-the-loopback-demo) to see the events live. The browser subscribes to `ws://127.0.0.1:8770/dashboard`. Set `NEXT_PUBLIC_EDGEWAKE_WS_URL` before building for another endpoint. The browser receives status and transcript messages. Audio travels from the device to the server.
 
-After a disconnect the dashboard retries every two seconds. The service sends the current device list on reconnect. The [device panel](components/wifi-device-monitor.tsx) selects the first device in the snapshot. The [transcript panel](components/live-command-status.tsx) shows the latest partial or final message.
+After a disconnect the dashboard retries every two seconds. The service sends the current device list on reconnect. The [device panel](components/wifi-device-monitor.tsx) selects the first device in the snapshot and keeps the remaining devices available if it disconnects. The [transcript panel](components/live-command-status.tsx) shows the latest partial or final message.
 
 ## Team and checks
 
