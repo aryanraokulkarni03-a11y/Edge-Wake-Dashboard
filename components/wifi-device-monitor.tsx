@@ -5,6 +5,7 @@ import { useEffect, useReducer } from 'react';
 
 import { dashboardSocketUrl } from '@/lib/edgewake-dashboard';
 import {
+  deviceStatus,
   initialDeviceHubState,
   reduceDeviceHubState,
 } from '@/lib/wifi-device-state';
@@ -50,36 +51,7 @@ export function WifiDeviceMonitor() {
     };
   }, []);
 
-  const status =
-    state.connection === 'offline'
-      ? {
-          detail: 'The command hub is reconnecting. Keep EdgeWake on this Wi-Fi.',
-          label: 'Command hub offline',
-          phase: 'offline',
-        }
-      : state.connection === 'connecting'
-        ? {
-            detail: '',
-            label: 'Looking for EdgeWake on Wi-Fi',
-            phase: 'searching',
-          }
-        : state.streaming
-          ? {
-              detail: 'Sending triggered command audio to the command hub.',
-              label: 'Wake word detected locally',
-              phase: 'streaming',
-            }
-          : state.device
-            ? {
-                detail: 'Wi-Fi link established. Wake word ready.',
-                label: 'EdgeWake online',
-                phase: 'online',
-              }
-            : {
-                detail: '',
-                label: 'Looking for EdgeWake on Wi-Fi',
-                phase: 'searching',
-              };
+  const status = deviceStatus(state);
 
   return (
     <div className="edge-wifi-layout">

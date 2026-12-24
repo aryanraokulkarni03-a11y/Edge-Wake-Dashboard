@@ -5,6 +5,9 @@ import { LiveCommandStatus } from '@/components/live-command-status';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { WifiDeviceMonitor } from '@/components/wifi-device-monitor';
 
+// Live device status arrives over WebSockets after the static shell loads.
+export const dynamic = 'force-static';
+
 export default function Home() {
   return (
     <main className="edge-app">

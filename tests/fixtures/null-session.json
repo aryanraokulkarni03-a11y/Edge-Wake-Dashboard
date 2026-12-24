@@ -1,0 +1,7 @@
+[
+  {"type": "devices_snapshot", "devices": []},
+  {"type": "device_connected", "device": "127.0.0.1:49152"},
+  {"type": "stream_started", "device": "127.0.0.1:49152", "seq": 1},
+  {"type": "final", "device": "127.0.0.1:49152", "text": "<no ASR configured: 1.00 s captured>", "durationMs": 1000},
+  {"type": "device_disconnected", "device": "127.0.0.1:49152"}
+]

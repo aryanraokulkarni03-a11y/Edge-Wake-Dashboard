@@ -2,7 +2,7 @@
   "name": "edgewake-dashboard",
   "version": "0.1.0",
   "private": true,
-  "description": "EdgeWake V1 command centre dashboard",
+  "description": "EdgeWake V2 command centre for device status and transcript events",
   "engines": {
     "node": ">=22.13.0"
   },
@@ -11,11 +11,13 @@
     "build": "vinext build",
     "start": "wrangler dev --config dist/server/wrangler.json",
     "lint": "oxlint",
+    "replay": "node --experimental-strip-types tests/replay.mts",
     "test:device": "node --experimental-strip-types tests/wifi-device-state-test.mts",
     "test:telemetry": "node --experimental-strip-types tests/esp32-telemetry-test.mts",
     "format": "oxfmt"
   },
   "dependencies": {
+    "ipaddr.js": "2.5.0",
     "lucide-react": "1.31.0",
     "motion": "^13.2.0",
     "react": "19.2.6",

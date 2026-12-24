@@ -28,7 +28,11 @@ export function reduceDeviceHubState(
     case 'hub_closed':
       return { connection: 'offline', device: null, streaming: false };
     case 'device_connected':
-      return { ...state, device: event.device ?? 'EdgeWake-01', streaming: false };
+      return {
+        ...state,
+        device: event.device ?? 'EdgeWake-01',
+        streaming: false,
+      };
     case 'devices_snapshot':
       return { ...state, device: event.devices?.[0] ?? null, streaming: false };
     case 'device_disconnected':
@@ -40,8 +44,42 @@ export function reduceDeviceHubState(
         ? { ...state, streaming: true }
         : state;
     case 'final':
-      return { ...state, streaming: false };
+      return event.device && event.device !== state.device
+        ? state
+        : { ...state, streaming: false };
     default:
       return state;
   }
+}
+
+export function deviceStatus(state: DeviceHubState) {
+  return state.connection === 'offline'
+    ? {
+        detail: 'The command hub is reconnecting. Keep EdgeWake on this Wi-Fi.',
+        label: 'Command hub offline',
+        phase: 'offline',
+      }
+    : state.connection === 'connecting'
+      ? {
+          detail: '',
+          label: 'Looking for EdgeWake on Wi-Fi',
+          phase: 'searching',
+        }
+      : state.streaming
+        ? {
+            detail: 'Sending triggered command audio to the command hub.',
+            label: 'Wake word detected locally',
+            phase: 'streaming',
+          }
+        : state.device
+          ? {
+              detail: 'Wi-Fi link established. Wake word ready.',
+              label: 'EdgeWake online',
+              phase: 'online',
+            }
+          : {
+              detail: '',
+              label: 'Looking for EdgeWake on Wi-Fi',
+              phase: 'searching',
+            };
 }

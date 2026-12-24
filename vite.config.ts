@@ -34,7 +34,7 @@ const localBindingConfig = {
 };
 
 export default defineConfig(async () => {
-  // Vercel serves the exported V1 frontend without a Cloudflare Worker.
+  // Vercel serves the exported frontend without a Cloudflare Worker.
   if (process.env.VERCEL === '1') {
     return { plugins: [vinext()] };
   }
